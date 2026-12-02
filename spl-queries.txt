@@ -1,0 +1,26 @@
+# 1. Verify Data Ingestion (Windows Security & Sysmon Logs)
+index=windows OR index=sysmon | stats count by index, sourcetype
+
+# 2. Pre-Attack Baseline Check (Event ID 4625 - Failed Logon)
+index=windows EventCode=4625
+
+# 3. Detect Failed Logon Volume
+index=windows EventCode=4625
+
+# 4. Attacker Attribution by Source IP
+index=windows EventCode=4625 | stats count by Source_Network_Address
+
+# 5. Target Account Scope Analysis
+index=windows EventCode=4625 | stats count by Account_Name
+
+# 6. Attack Burst Visualization (1-Minute Timechart)
+index=windows EventCode=4625 | timechart span=1m count
+
+# 7. Compromise Verification (Event ID 4624 - Successful Logon from Attacker IP)
+index=windows EventCode=4624 Source_Network_Address=192.168.56.120
+
+# 8. Post-Compromise Endpoint Process Correlation (Sysmon)
+index=sysmon
+
+# 9. Production Detection Alert Rule (Trigger when >= 5 failed logons occur)
+index=windows EventCode=4625 | stats count by Source_Network_Address, Account_Name | where count >= 5
