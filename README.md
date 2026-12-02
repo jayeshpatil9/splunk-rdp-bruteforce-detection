@@ -17,7 +17,6 @@ flowchart LR
     B -->|Splunk Universal Forwarder<br/>TCP/9997<br/>WinEventLog:Security + Sysmon| C[Ubuntu Server<br/>Splunk Enterprise SIEM<br/>192.168.56.110:8000]
 ```
 
-![SOC Lab Network Architecture Diagram](screenshots/01-architecture-diagram.png)
 
 | Role | Operating System | Hostname / Interface | IP Address (`192.168.56.0/24`) |
 | :--- | :--- | :--- | :--- |
