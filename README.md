@@ -32,7 +32,7 @@ flowchart LR
 | :--- | :--- |
 | **What** | Automated RDP password brute-force attack generating **10 failed logon events** (`EventCode=4625`) within 2 minutes, followed by **0 successful logons** (`EventCode=4624`). |
 | **Who** | Internal lab threat source at **`192.168.56.120`** (Kali Linux) targeting local Windows user account **`testuser`**. |
-| **When** | **November 26, 2026**, between `05:35:00 PM` and `05:36:59 PM` (3 attempts in minute 1; 7 attempts in minute 2). |
+| **When** | **November 30, 2026**, between `11:01:00 AM` and `11:02:13 AM` (3 attempts in minute 1; 7 attempts in minute 2). |
 | **Where** | Victim Windows 10 host **`DESKTOP-3NNFN1R`** (`192.168.56.104`) on Remote Desktop service port **TCP/3389**. |
 | **Why** | Credential guessing (`MITRE ATT&CK T1110.001`) aimed at gaining unauthorized remote interactive access to `DESKTOP-3NNFN1R`. |
 | **How** | Executed via `hydra` (`hydra -l testuser -P passwords.txt rdp://192.168.56.104 -t 1 -V`) until Windows RDP session rate-limiting terminated subsequent connection attempts. |
@@ -83,7 +83,7 @@ Querying `EventCode=4625` surfaced all **10 failed authentication events** and i
 ---
 
 ### 4. Temporal Spike Analysis (`timechart`)
-Aggregating failures into 1-minute buckets confirmed an automated burst pattern (`3` failures at `05:35 PM` and `7` failures at `05:36 PM`) rather than normal human typing errors.
+Aggregating failures into 1-minute buckets confirmed an automated burst pattern (`3` failures at `11:01 AM` and `7` failures at `11:02 PM`) rather than normal human typing errors.
 
 - **SPL Query:**
   ```spl
