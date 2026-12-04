@@ -83,7 +83,7 @@ Querying `EventCode=4625` surfaced all **10 failed authentication events** and i
 ---
 
 ### 4. Temporal Spike Analysis (`timechart`)
-Aggregating failures into 1-minute buckets confirmed an automated burst pattern (`3` failures at `11:01 AM` and `7` failures at `11:02 PM`) rather than normal human typing errors.
+Aggregating failures into 1-minute buckets confirmed an automated burst pattern (`3` failures at `11:01 AM` and `7` failures at `11:02 AM`) rather than normal human typing errors.
 
 - **SPL Query:**
   ```spl
